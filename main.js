@@ -300,3 +300,28 @@ document.querySelectorAll('.folder-header').forEach(button => {
 
 draw_move();
 
+document.querySelectorAll(".copy-email").forEach(button => {
+    button.addEventListener("click", function (e) {
+        e.preventDefault(); // Prevents page from jumping to the top
+        const email = this.getAttribute("data-email");
+
+        // Works both locally (file://) and live on GitHub Pages (https://)
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(email);
+        } else {
+            const tempInput = document.createElement("textarea");
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+        }
+
+        const originalText = this.textContent;
+        this.textContent = "Copied Email!";
+
+        setTimeout(() => {
+            this.textContent = originalText;
+        }, 2000);
+    });
+});

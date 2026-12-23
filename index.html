@@ -10,24 +10,35 @@
         <img class="logo" src="img/logo.png" alt="logo">
         <nav>
             <ul class="nav_links">
-                <li><a href="#intro">Home</a></li>
+                <li><a href="#">Home</a></li>
                 <li><a href="#about">About Me</a></li>
                 <li><a href="#exp">Experience</a></li>
                 <li><a href="#awards">Awards</a></li>
                 <li><a href="#proj">Projects</a></li>
             </ul>
         </nav>
-        <a class="cta" href="#"><button>Contact</button></a>
+        <a class="cta" href="#contact"><button>Contact</button></a>
     </header>
     <div class="intro" id="intro">
-        <h1>Hello, <span>I am Adam</span></h1>
-        <h2>Programmer, High Schooler, & Physics Researcher</h2>
+        <div class="intro-text">
+            <h1>Hello, <span>I am Adam</span></h1>
+            <h2>Programmer, High Schooler, & Physics Researcher</h2>
+            <div class="intro-buttons">
+                <a href="https://www.linkedin.com/in/adam-aoua-98106441b" target="_blank" rel="noopener noreferrer" class="btn-primary">LinkedIn ↗</a>
+                <a href="#" class="btn-secondary copy-email" data-email="aaoua2009@gmail.com">Email</a>
+            </div>
+        </div>
+        <div class="intro-image-wrap">
+            <img src="img/Web_Photo_Editor.jpg" alt="Adam Aoua" class="portrait-circle">
+        </div>
     </div>
     <div class="about" id="about">
         <h3>About Me</h3>
-        <p>I'm a senior at Belmont High School with a passion for computer engineering, robotics, computer science and physics. I am the programming captain of the KwarQs, a FRC robotics team, taking on a leadership position and aiding other students learn through STEM. I was an assistant researcher at a internship in Northeastern University's Young Scholars' Program, researching dark matter and using my Python coding skills to develop a funciton for astrophysicists to map dark matter.</p>
-        <p id="hidden" style="display:none">I actively participate in Varsity skiing and play soccer, which have strengthened my teamwork, discipline, and perseverance while balancing athletics with academics. I am also involved in the Muslim Student Association, where I help foster community and promote cultural awareness within my school. In addition, I serve as a teacher assistant at the Islamic Center of Boston in Wayland, supporting younger students in their religious education and helping create a positive learning environment. I support other students as a physics tutor, helping them learn and develop there scientific knowledge.</p>
+        <p>I'm a senior at <span class="highlight">Belmont High School</span> with a passion for <span class="highlight">computer engineering, robotics, computer science and physics</span>. I am the <span class="highlight">programming captain</span> of the <span class="highlight">KwarQs</span>, an <span class="highlight">FRC robotics team</span>, taking on a leadership position and aiding other students learn through <span class="highlight">STEM</span>. I was an <span class="highlight">assistant researcher</span> at an internship in <span class="highlight">Northeastern University's Young Scholars' Program</span>, researching <span class="highlight">dark matter</span> and using my <span class="highlight">Python coding skills</span> to develop a function for astrophysicists to <span class="highlight">map dark matter</span>.</p>
+        <p id="hidden" style="display:none">I actively participate in <span class="highlight">Varsity skiing</span> and play <span class="highlight">soccer</span>, which have strengthened my teamwork, discipline, and perseverance while balancing athletics with academics. I am also involved in the <span class="highlight">Muslim Student Association</span>, where I help foster community and promote cultural awareness within my school. In addition, I serve as a <span class="highlight">teacher assistant</span> at the <span class="highlight">Islamic Center of Boston</span> in Wayland, supporting younger students in their religious education and helping create a positive learning environment. I support other students as a <span class="highlight">physics tutor</span>, helping them learn and develop their scientific knowledge.</p>
         <button id="more">Read More</button>
+    </div>
+
     </div>
     <section class="experience" id="exp">
         <h3 class="section-title">Experience</h3>
@@ -261,5 +272,14 @@
             <button id="addSpikeBall">Spikeball</button>
         </div>
     </div>
+    <footer class="contact-footer" id="contact">
+        <h3 class="footer-title">Contact</h3>
+        <div class="footer-links">
+            <a href="#" class="btn-secondary copy-email" data-email="aaoua2009@gmail.com">aaoua2009@gmail.com</a>
+            <a href="https://www.linkedin.com/in/adam-aoua-98106441b" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
+            <a href="https://github.com/AAdam09" target="_blank" rel="noopener noreferrer">GITHUB</a>
+        </div>
+        <p class="footer-copy">ADAM AOUA</p>
+    </footer>
   <script src="main.js"></script>
 </body>

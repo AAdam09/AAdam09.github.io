@@ -2,6 +2,7 @@
 @import url('https://fonts.googleapis.com/css?family=Montserrat:500');
 @import url('https://fonts.googleapis.com/css2?family=Gveret+Levin&display=swap');
 @import url('https://use.typekit.net/your-unique-kit-id.css');
+@import url('https://googleapis.com');
 
 * {
     box-sizing: border-box;
@@ -11,11 +12,49 @@
 
 html, body {
     min-height: 100%;
-    height: 300%;
 }
 
+/* --- Sweeping Asymmetric Curve Background --- */
 body {
-    padding-top: 6vw; 
+    padding-top: 6vw;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Upper-Right Elliptical Orbit */
+body::before {
+    content: "";
+    position: fixed;
+    top: -12vw;
+    right: -18vw;
+    width: 72vw;
+    height: 34vw;
+    border-radius: 50%;
+    transform: rotate(-28deg);
+    border: 1.5px solid rgba(123, 150, 105, 0.22);
+    box-shadow: 
+        0 0 0 4vw rgba(123, 150, 105, 0.06),
+        0 0 0 9vw rgba(64, 78, 59, 0.04);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Lower-Left Counter-Tilted Elliptical Orbit */
+body::after {
+    content: "";
+    position: fixed;
+    bottom: -14vw;
+    left: -18vw;
+    width: 72vw;
+    height: 34vw;
+    border-radius: 50%;
+    transform: rotate(-28deg); /* Parallel orbital plane on the opposite side */
+    border: 1.5px solid rgba(123, 150, 105, 0.22);
+    box-shadow: 
+        0 0 0 4vw rgba(123, 150, 105, 0.06),
+        0 0 0 9vw rgba(64, 78, 59, 0.04);
+    pointer-events: none;
+    z-index: -1;
 }
 
 html {
@@ -94,52 +133,147 @@ button:hover {
     background-color: #BAC8B1;
 }
 
-/* --- Animations & Headings --- */
+/* --- Modern Hero / Intro Section (Strictly Scoped) --- */
 .intro {
-    height: 15vw;
-    background: #E6E6E6;
+    width: 85%;
+    max-width: 1100px;
+    height: 18vw;
+    background: #ffffff;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3vw;
+    margin: 2vw auto;
+    padding: 4vw 4vw;
+    border: 0.5vw solid #BAC8B1;
+    border-radius: 1.5vw;
+    box-shadow: 0 12px 30px rgba(64, 78, 59, 0.08);
+    font-family: "Montserrat", sans-serif;
+}
+
+.intro .intro-text {
+    flex: 1;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    margin: auto;
-    border: 1.5vw outset #7B9669;
+    align-items: flex-start;
+    text-align: left;
 }
 
-h1 {
-    font-family: "Gveret Levin", sans-serif;
-    font-size: 6vw;
-    margin: auto;
+.intro h1 {
+    font-family: "Montserrat", sans-serif;
+    font-weight: bold;
+    font-size: 3.8vw;
+    color: #1f261d;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin: 0 0 0.8vw 0;
 }
 
-h1 span {
-    background: linear-gradient(90deg, #7B9669, #BAC8B1, #7B9669);
+.intro h1 span {
+    background: linear-gradient(90deg, #404E3B, #7B9669, #404E3B);
     background-size: 200% auto;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    animation: textclip 2s linear infinite;
+    animation: textclip 3s linear infinite;
     display: inline-block;
 }
 
-@keyframes textclip { to { background-position: 200% center; } }
+@keyframes textclip { 
+    to { background-position: 200% center; } 
+}
 
-h2 {
-    margin: auto;
-    font-size: 2.2vw;
+.intro h2 {
+    font-family: "Montserrat", sans-serif;
+    margin: 0 0 1.4vw 0;
+    font-size: 1.4vw;
+    font-weight: 500;
+    color: #404E3B;
     white-space: nowrap;
     overflow: hidden;
     border-right: solid 3px #404E3B;
-    animation: animated-text 4s steps(36, end) 1s 1 normal both, 
-               animated-cursor 600ms steps(36, end) infinite;
+    animation: animated-text 3.5s steps(44, end) 0.5s 1 normal both, 
+               animated-cursor 600ms steps(2, end) infinite;
 }
 
-@keyframes animated-text { from { width: 0; } to { width: 59%; } }
-@keyframes animated-cursor { from { border-right-color: #404E3B; } to { border-right-color: transparent; } }
+@keyframes animated-text { 
+    from { width: 0; } 
+    to { width: 100%; max-width: fit-content; } 
+}
+
+@keyframes animated-cursor { 
+    from { border-right-color: #404E3B; } 
+    to { border-right-color: transparent; } 
+}
+
+/* --- Hero Action Buttons --- */
+.intro .intro-buttons {
+    display: flex;
+    gap: 1vw;
+}
+
+.intro .btn-primary, 
+.intro .btn-secondary {
+    display: inline-block;
+    font-family: "Montserrat", sans-serif;
+    font-size: 1.05vw;
+    font-weight: 500;
+    padding: 0.55vw 1.4vw;
+    border-radius: 999px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.intro .btn-primary {
+    background-color: #404E3B;
+    color: #E6E6E6;
+}
+
+.intro .btn-primary:hover {
+    background-color: #7B9669;
+    color: #ffffff;
+}
+
+.intro .btn-secondary {
+    background-color: transparent;
+    color: #404E3B;
+    border: 1.5px solid #7B9669;
+}
+
+.intro .btn-secondary:hover {
+    background-color: #BAC8B1;
+    color: #1f261d;
+}
+
+/* --- Uniform Circle Portrait Frame --- */
+.intro .intro-image-wrap {
+    flex-shrink: 0;
+}
+
+.intro .portrait-circle {
+    width: 13vw;
+    height: 13vw;
+    object-fit: cover;
+    object-position: center top;
+    background-color: #BAC8B1;
+    border-radius: 50%;
+    border: 0.5vw solid #7B9669;
+    box-shadow: 0 10px 24px rgba(64, 78, 59, 0.15);
+}
 
 /* --- Sections & Layout --- */
 .about {
     display: flex;
     flex-direction: column;
     padding-top: 4vw;
+}
+
+.about .highlight {
+    font-weight: bold;
+    color: inherit; /* Keeps your exact black text color so nothing clashes */
+    border-bottom: 2px solid #7B9669; /* Clean sage-green underline that sits neatly between lines */
+    padding-bottom: 1px;
 }
 
 h3 { font-size: 4vw; padding-bottom: 2vw; margin: auto; }
@@ -163,7 +297,7 @@ h3 { font-size: 4vw; padding-bottom: 2vw; margin: auto; }
     align-items: center;
     gap: 2vw; 
     margin-left: 14vw;
-    margin-top: 10vw;
+    margin-top: 5vw;
 }
 
 .buttons {
@@ -175,8 +309,9 @@ h3 { font-size: 4vw; padding-bottom: 2vw; margin: auto; }
 }
 
 /* Container Layout */
+/* Container Layout */
 .experience {
-    padding: 2rem 1rem;
+    padding: 6vw 1rem;
     margin: 0 auto;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
@@ -212,7 +347,9 @@ h3 { font-size: 4vw; padding-bottom: 2vw; margin: auto; }
     text-align: center;
     font-weight: 600;
     font-size: 2rem; 
-    margin-bottom: 2rem; 
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid #7B9669; /* Adds the divider bar matching your border green */
 }
 
 .article-container {
@@ -239,6 +376,7 @@ article {
 article div {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
 }
 
 article h4 {
@@ -249,10 +387,13 @@ article h4 {
 
 article p {
     color: black;
-    margin: 0 0 -2rem -9.2rem;
+    margin: 0.2rem 0 0 0; /* Aligns cleanly underneath each title */
+    padding: 0;
+    text-align: left;
     font-size: 1.25rem; 
     line-height: 1.1; 
 }
+
 
 /* ===================================================
    STANDARDIZED AWARDS SLIDER SECTION (ALL VW UNITS)
@@ -260,7 +401,8 @@ article p {
 
 .awards-section-title {
     text-align: center;
-    font-size: 3.5vw;     
+    font-size: 3.5vw;   
+    padding-top: 4vw;  
     color: black;
 }
 
@@ -270,13 +412,13 @@ article p {
     width: 100%;
     max-width: 90vw;      
     margin: 0 auto;
+    padding-bottom: 4vw;
     position: relative;
 }
 
 /* 2. Grid Row Container */
 .awards-full {
     display: grid !important;
-    /* Force 6 columns of exactly equal, un-squeezable widths */
     grid-template-columns: repeat(6, 1fr) !important; 
     gap: 1.5vw !important;               
     padding: 1.5vw 0;
@@ -288,10 +430,10 @@ article p {
 .awards-card {
     display: flex !important;
     flex-direction: column !important;
-    align-items: center !important;    /* Centers items on a true vertical axis */
+    align-items: center !important;
     justify-content: flex-start !important;
     gap: 1vw !important;             
-    width: 100% !important;            /* Takes up exactly 1/6th of the grid row */
+    width: 100% !important;
     margin: 0 !important;
     padding: 0 !important;
 }
@@ -316,17 +458,16 @@ article p {
 .awards-card p {
     width: 100% !important;   
     height: auto !important;  
-    text-align: center !important; /* Forces the text to stay in the exact center */
+    text-align: center !important;
     margin: 0 auto !important; 
     padding: 0 !important;
     
     color: black;         
     font-family: 'Montserrat', sans-serif;
-    font-size: 1.1vw !important;   /* Restored to a readable, clear text size */     
+    font-size: 1.1vw !important;
     font-weight: 600;       
     line-height: 1.3;       
 }
-
 
 /* ==========================================
    PROJECTS SECTION (SIDE-BY-SIDE ACCORDION)
@@ -364,7 +505,7 @@ article p {
 /* --- Dropdown Drawer Mechanism --- */
 .folder-content {
     display: flex;
-    flex-direction: column; /* FIXED: Changed from justify-content: column */
+    flex-direction: column;
     align-items: stretch;
     max-height: 120vw; 
     overflow: visible;
@@ -373,19 +514,18 @@ article p {
     transition: max-height 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-/* Increased max-height boundary slightly to accommodate 3 stacked cards safely */
 .folder-content.closed {
     max-height: 0;
     overflow: hidden;
 }
 
-/* --- Project Content Content Wrapper --- */
+/* --- Project Content Wrapper --- */
 .folder-inner {
     display: flex;
-    flex-direction: row;    /* CHANGED: Arranges cards side-by-side */
-    flex-wrap: wrap;        /* NEW: Lets cards wrap safely instead of squishing on small screens */
-    justify-content: center;/* Centers cards horizontally in the folder row */
-    gap: 1.5vw;             /* Adds clean horizontal spacing between your project cards */
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5vw;
     padding: 1.5vw;
     width: 100%;
     box-sizing: border-box;
@@ -394,9 +534,9 @@ article p {
 /* --- Individual Project Card Boundaries --- */
 .project-card {
     position: relative;     
-    flex: 1 1 8vw;         /* NEW: Allows cards to grow/shrink, sitting at ~20vw baseline width */
-    max-width: 25vw;        /* CHANGED: Constrains horizontal size so 3 items fit perfectly */
-    height: 18vw;           /* CHANGED: Optimized card proportions for a horizontal grid look */
+    flex: 1 1 8vw;
+    max-width: 25vw;
+    height: 18vw;
     overflow: hidden;
     border-radius: 0.8vw;
 }
@@ -404,7 +544,7 @@ article p {
 .project-card img {
     width: 100%;
     height: 100%;
-    object-fit: cover;      /* Guarantees no image stretching or distortion */
+    object-fit: cover;
     display: block;
 }
 
@@ -414,7 +554,7 @@ article p {
     top: 50%;            
     left: 50%;           
     transform: translate(-50%, -50%);
-    width: 85%;             /* Keeps long titles contained away from card edges */
+    width: 85%;
     padding: 1vw;
     
     color: white;         
@@ -426,10 +566,97 @@ article p {
     z-index: 10;             
     background-color: rgba(0, 0, 0, 0.55); 
     border-radius: 0.4vw;
-    box-sizing: border-box; /* Includes padding in width constraints */
+    box-sizing: border-box;
 }
 
 .project-link:hover {
     color: lightgrey;             
     text-decoration: underline; 
 }
+
+.contact-footer {
+    position: relative;
+    overflow: hidden; /* Clips the circles cleanly at the footer edges */
+    width: 100%;
+    margin-top: 8vw;
+    padding: 3vw 2vw 3vw 2vw;
+    background-color: #BAC8B1;
+    border-top: 2px solid #7B9669;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* Top-Left Orbital Arc */
+.contact-footer::before {
+    content: "";
+    position: absolute;
+    top: -8vw;
+    left: -8vw;
+    width: 22vw;
+    height: 22vw;
+    border-radius: 50%;
+    border: 1.5px solid rgba(64, 78, 59, 0.25);
+    box-shadow: 0 0 0 3vw rgba(123, 150, 105, 0.12),
+                0 0 0 6vw rgba(64, 78, 59, 0.08);
+    pointer-events: none;
+}
+
+/* Top-Right Orbital Arc */
+.contact-footer::after {
+    content: "";
+    position: absolute;
+    top: -8vw;
+    right: -8vw;
+    width: 22vw;
+    height: 22vw;
+    border-radius: 50%;
+    border: 1.5px solid rgba(64, 78, 59, 0.25);
+    box-shadow: 0 0 0 3vw rgba(123, 150, 105, 0.12),
+                0 0 0 6vw rgba(64, 78, 59, 0.08);
+    pointer-events: none;
+}
+
+
+.contact-footer .footer-title {
+    font-family: "Montserrat", sans-serif;
+    font-size: 3.5vw;
+    font-weight: bold;
+    color: #1f261d;
+    margin: 0 0 2vw 0;
+    padding: 0;
+}
+
+.contact-footer .footer-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8vw;
+    margin-bottom: 3vw;
+}
+
+.contact-footer .footer-links a {
+    font-family: "Montserrat", sans-serif;
+    font-size: 1.5vw;
+    font-weight: bold;
+    letter-spacing: 0.08em;
+    color: #1f261d;
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.contact-footer .footer-links a:hover {
+    color: #ffffff;
+}
+
+.contact-footer .footer-copy {
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.85vw;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: #404E3B;
+    margin: 0;
+    padding: 0;
+}
+
